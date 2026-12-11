@@ -33,7 +33,6 @@ l'affiche, choisit une séance et ses places, sélectionne ses tarifs, ajoute de
 **Prérequis :** Python 3.10 ou plus récent.
 
 ```bash
-cd pathe_borne
 python -m venv venv
 venv\Scripts\activate              # Windows
 # source venv/bin/activate         # macOS / Linux
