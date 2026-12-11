@@ -1,0 +1,31 @@
+{% extends "borne/etape_base.html" %}
+{% load static %}
+{% block titre %}Tarifs{% endblock %}
+{% block description %}Choisissez vos tarifs : plein tarif, tarif matin ou moins de 14 ans.{% endblock %}
+{% block bouton_retour %}{% url 'borne:places' as u %}{% include "borne/partials/_bouton_retour.html" with url_retour=u %}{% endblock %}
+
+{% block contenu %}
+<div class="bloc-gris">
+  <h1 class="titre-etape">Sélectionnez vos tarifs</h1>
+
+  <form class="code-promo" data-code-promo>
+    <img class="code-promo__pass" src="{% static 'borne/img/pictos/cinepass.png' %}" alt="" width="50" height="66">
+    <label for="code-promo" class="visuellement-cache">CinéPass ou code promo</label>
+    <input type="text" id="code-promo" placeholder="Ajoutez votre CinéPass ou code promo..." autocomplete="off" aria-describedby="code-promo-message">
+    <button type="submit" class="bouton bouton--sombre bouton--petit">Ajouter</button>
+  </form>
+  <p class="code-promo__message" id="code-promo-message" data-promo-message role="status"></p>
+
+  <ul class="carte-tarifs" data-liste-tarifs></ul>
+  <p class="consigne-tarifs" data-consigne-tarifs aria-live="polite"></p>
+
+  <a class="bouton bouton--sombre bouton--petit" href="{% url 'borne:places' %}" data-transition>Modifier vos places</a>
+</div>
+
+<section class="recap-panier" aria-labelledby="recap-titre">
+  <h2 id="recap-titre" class="recap-panier__titre">Mes tarifs</h2>
+  <ul class="recap-panier__lignes" data-recap-panier data-recap-mode="tarifs"></ul>
+</section>
+{% endblock %}
+
+{% block scripts %}<script type="module" src="{% static 'borne/js/tarifs.js' %}"></script>{% endblock %}

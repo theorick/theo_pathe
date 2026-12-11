@@ -1,0 +1,70 @@
+{% extends "borne/base.html" %}
+{% load static %}
+{% block titre %}Choisir une séance{% endblock %}
+{% block description %}Films à l'affiche dans votre cinéma Pathé : filtrez par genre, salle 4K ou langue, regardez la bande-annonce et choisissez votre séance.{% endblock %}
+
+{% block page %}
+<main id="contenu" class="page-sombre transition-page" tabindex="-1">
+  <div class="conteneur">
+    <div class="barre-haut">
+      {% include "borne/partials/_fil_ariane.html" %}
+      {% url 'borne:accueil' as url_accueil %}
+      <div class="barre-haut__actions">
+        <button type="button" class="bouton bouton--contour bouton--petit" data-annuler-tout data-si-reservation hidden>Annuler tout</button>
+        {% include "borne/partials/_bouton_retour.html" with url_retour=url_accueil %}
+      </div>
+    </div>
+
+    <h1 class="visuellement-cache">Choisir une séance</h1>
+
+    <form class="filtres" role="search" aria-label="Filtrer les films" data-filtres>
+      <div class="filtre filtre--liste">
+        <label for="filtre-genre" class="visuellement-cache">Genre</label>
+        <select id="filtre-genre" name="genre"><option value="">Genres</option></select>
+      </div>
+      <div class="filtre filtre--liste">
+        <label for="filtre-salle" class="visuellement-cache">Type de salle</label>
+        <select id="filtre-salle" name="salle">
+          <option value="">4K ou non</option>
+          <option value="4k">Salles 4K</option>
+          <option value="standard">Salles non 4K</option>
+        </select>
+      </div>
+      <div class="filtre filtre--liste">
+        <label for="filtre-langue" class="visuellement-cache">Langue</label>
+        <select id="filtre-langue" name="langue">
+          <option value="">Langues</option>
+          <option value="VF">VF</option>
+          <option value="VOST">VOST</option>
+        </select>
+      </div>
+      <div class="filtre filtre--recherche">
+        <label for="recherche" class="visuellement-cache">Rechercher un film</label>
+        <img src="{% static 'borne/img/pictos/loupe.png' %}" alt="" width="18" height="18">
+        <input type="search" id="recherche" name="recherche" placeholder="Rechercher ..." autocomplete="off">
+      </div>
+      <button type="reset" class="filtre filtre--reset" data-reset hidden>Réinitialiser</button>
+    </form>
+
+    <p class="resultats visuellement-cache" data-resultats aria-live="polite"></p>
+    <div class="liste-films" data-liste-films></div>
+  </div>
+
+  <button type="button" class="retour-haut" data-retour-haut aria-label="Revenir en haut de la page" hidden>
+    <img src="{% static 'borne/img/pictos/chevron.png' %}" alt="" width="22" height="22">
+  </button>
+</main>
+
+<dialog class="dialogue dialogue--video" id="dialogue-video" aria-labelledby="dialogue-video-titre">
+  <div class="dialogue__contenu">
+    <div class="dialogue__entete">
+      <h2 id="dialogue-video-titre" class="dialogue__titre"></h2>
+      <button type="button" class="bouton-fermer" data-fermer-video aria-label="Fermer la bande-annonce">✕</button>
+    </div>
+    <div class="video" data-video></div>
+    <p class="dialogue__lien" data-video-lien></p>
+  </div>
+</dialog>
+{% endblock %}
+
+{% block scripts %}<script type="module" src="{% static 'borne/js/films.js' %}"></script>{% endblock %}

@@ -1,0 +1,30 @@
+{% extends "borne/etape_base.html" %}
+{% load static %}
+{% block titre %}Vos places{% endblock %}
+{% block description %}Sélectionnez vos places sur le plan de la salle Pathé.{% endblock %}
+{% block classe_zone %}zone-etape--blanche{% endblock %}
+{% block panneau_extra %}<a class="bouton bouton--pilule" href="{% url 'borne:films' %}" data-transition>Changer de film</a>{% endblock %}
+{% block bouton_retour %}{% url 'borne:films' as u %}{% include "borne/partials/_bouton_retour.html" with url_retour=u %}{% endblock %}
+{% block libelle_continuer %}Réserver mes places{% endblock %}
+
+{% block contenu %}
+<h1 class="titre-etape">Sélectionnez vos places</h1>
+<p class="sous-titre-etape" data-places-libres></p>
+
+<section class="salle" aria-labelledby="salle-titre">
+  <h2 id="salle-titre" class="visuellement-cache">Plan de la salle (l'écran est en bas)</h2>
+  <div class="plan" data-plan role="group" aria-label="Places de la salle. Utilisez les flèches pour vous déplacer."></div>
+  <div class="ecran" aria-hidden="true"><span>Écran</span></div>
+  <div class="salle__bas">
+    <ul class="legende">
+      <li><img src="{% static 'borne/img/pictos/siege-vert.png' %}" alt="" width="26" height="26"> Mes places</li>
+      <li><img src="{% static 'borne/img/pictos/siege-jaune.png' %}" alt="" width="26" height="26"> Places libres</li>
+      <li><img src="{% static 'borne/img/pictos/siege-gris.png' %}" alt="" width="26" height="26"> Places occupées</li>
+      <li><span class="legende__pmr" aria-hidden="true"><img src="{% static 'borne/img/pictos/handicap-blanc.png' %}" alt="" width="14" height="14"></span> Places PMR</li>
+    </ul>
+    <p class="selection" data-selection aria-live="polite">Aucune place sélectionnée</p>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}<script type="module" src="{% static 'borne/js/places.js' %}"></script>{% endblock %}

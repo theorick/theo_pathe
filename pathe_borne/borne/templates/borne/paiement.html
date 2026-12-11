@@ -1,0 +1,67 @@
+{% extends "borne/etape_base.html" %}
+{% load static %}
+{% block titre %}Paiement sécurisé{% endblock %}
+{% block description %}Réglez votre commande par carte bancaire ou Google Pay.{% endblock %}
+{% block bouton_retour %}{% url 'borne:snacks' as u %}{% include "borne/partials/_bouton_retour.html" with url_retour=u %}{% endblock %}
+{% block libelle_continuer %}Payer{% endblock %}
+
+{% block contenu %}
+<h1 class="titre-etape">Paiement sécurisé</h1>
+
+<section class="carte-paiement" aria-labelledby="paiement-titre">
+  <h2 id="paiement-titre" class="carte-paiement__titre">Choisir mon mode de paiement</h2>
+
+  <div class="accordeon" data-accordeon>
+    <div class="accordeon__item" data-moyen="carte">
+      <h3 class="accordeon__titre">
+        <button type="button" class="accordeon__bouton" aria-expanded="false" aria-controls="panneau-carte" id="entete-carte">
+          <span>Carte bancaire</span>
+          <span class="logos-cartes" aria-label="CB, Visa, Mastercard, American Express acceptées">
+            <span class="logo-carte logo-carte--cb">CB</span><span class="logo-carte logo-carte--visa">VISA</span><span class="logo-carte logo-carte--mc"><i></i><i></i></span><span class="logo-carte logo-carte--amex">AMEX</span>
+          </span>
+        </button>
+      </h3>
+      <div class="accordeon__panneau" id="panneau-carte" role="region" aria-labelledby="entete-carte" hidden>
+        <div class="accordeon__interieur formulaire-carte">
+          <div class="champ-carte champ-carte--large">
+            <label for="carte-numero">Numéro de carte</label>
+            <input type="text" id="carte-numero" inputmode="numeric" autocomplete="off" placeholder="1234 5678 9012 3456" maxlength="19" aria-describedby="erreur-carte">
+          </div>
+          <div class="champ-carte">
+            <label for="carte-expiration">Date d'expiration</label>
+            <input type="text" id="carte-expiration" inputmode="numeric" autocomplete="off" placeholder="MM/AA" maxlength="5">
+          </div>
+          <div class="champ-carte">
+            <label for="carte-cvc">Cryptogramme</label>
+            <input type="password" id="carte-cvc" inputmode="numeric" autocomplete="off" placeholder="•••" maxlength="4">
+          </div>
+          <p class="aide champ-carte--large">Simulation pédagogique : aucune donnée n'est enregistrée ni envoyée. Exemple : 4242 4242 4242 4242, 12/29, 123.</p>
+        </div>
+      </div>
+    </div>
+    <div class="accordeon__item" data-moyen="google-pay">
+      <h3 class="accordeon__titre">
+        <button type="button" class="accordeon__bouton" aria-expanded="false" aria-controls="panneau-gpay" id="entete-gpay">
+          <span>Google Pay</span>
+          <span class="logo-carte logo-carte--gpay">G Pay</span>
+        </button>
+      </h3>
+      <div class="accordeon__panneau" id="panneau-gpay" role="region" aria-labelledby="entete-gpay" hidden>
+        <div class="accordeon__interieur">
+          <p>Approchez votre téléphone du lecteur sans contact situé sous l'écran, puis appuyez sur « Payer ».</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <p class="message-erreur" id="erreur-carte" data-erreur-paiement role="alert"></p>
+</section>
+
+<div class="traitement" data-traitement hidden role="alertdialog" aria-modal="true" aria-labelledby="traitement-texte">
+  <div class="traitement__boite">
+    <div class="traitement__spinner" aria-hidden="true"></div>
+    <p id="traitement-texte" data-traitement-texte>Paiement en cours…</p>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}<script type="module" src="{% static 'borne/js/paiement.js' %}"></script>{% endblock %}

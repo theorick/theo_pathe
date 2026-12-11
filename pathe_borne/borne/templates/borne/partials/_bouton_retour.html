@@ -1,0 +1,4 @@
+{% load static %}<a class="bouton-retour" href="{{ url_retour }}" data-transition {% if attr_retour %}{{ attr_retour }}{% endif %}>
+  <img src="{% static 'borne/img/pictos/chevron.png' %}" alt="" width="12" height="12">
+  <span>{{ libelle_retour|default:"Retour" }}</span>
+</a>

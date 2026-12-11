@@ -1,0 +1,44 @@
+{% extends "borne/base.html" %}
+{% load static %}
+{% comment %}
+  Gabarit commun des étapes de réservation (maquette) :
+  à gauche le film choisi, à droite l'étape, en bas la barre « Total à régler / Continuer ».
+{% endcomment %}
+{% block page %}
+<div class="ecran-etape transition-page">
+  <aside class="panneau-film" aria-label="Film et séance choisis" data-panneau-film>
+    <div class="panneau-film__fond" data-panneau-fond aria-hidden="true"></div>
+    <div class="panneau-film__contenu">
+      {% if etape != 'recapitulatif' %}{% include "borne/partials/_fil_ariane.html" %}{% endif %}
+      <img class="panneau-film__logo" src="{% static 'borne/img/logo-pathe-blanc.png' %}" alt="Pathé" width="107" height="81">
+      <img class="panneau-film__affiche" data-panneau-affiche src="" alt="" width="300" height="450" hidden>
+      <p class="panneau-film__titre" data-panneau-titre></p>
+      <div class="panneau-film__seance" data-panneau-seance></div>
+      {% block panneau_extra %}{% endblock %}
+      {% if etape != 'recapitulatif' %}<button type="button" class="bouton bouton--contour bouton--petit panneau-film__annuler" data-annuler-tout>Annuler tout</button>{% endif %}
+    </div>
+  </aside>
+
+  <main id="contenu" class="zone-etape {% block classe_zone %}{% endblock %}" tabindex="-1">
+    <div class="zone-etape__entete">
+      <p class="zone-etape__salle" data-salle></p>
+      {% block bouton_retour %}{% endblock %}
+    </div>
+    <div class="zone-etape__corps">
+      {% block contenu %}{% endblock %}
+    </div>
+    {% block barre %}
+    <div class="barre-total">
+      <p class="barre-total__montant">
+        <span>Total à régler</span>
+        <strong data-total aria-live="polite">0,00 €</strong>
+      </p>
+      <button type="button" class="barre-total__bouton" data-continuer>
+        <span>{% block libelle_continuer %}Continuer{% endblock %}</span>
+        <img src="{% static 'borne/img/pictos/fleche-droite.png' %}" alt="" width="40" height="40">
+      </button>
+    </div>
+    {% endblock %}
+  </main>
+</div>
+{% endblock %}

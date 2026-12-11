@@ -1,0 +1,25 @@
+{% extends "borne/etape_base.html" %}
+{% load static %}
+{% block titre %}Merci pour votre réservation{% endblock %}
+{% block description %}Votre réservation Pathé est confirmée : retrouvez votre ticket.{% endblock %}
+{% block bouton_retour %}<button type="button" class="bouton-retour" data-terminer>
+  <img src="{% static 'borne/img/pictos/chevron.png' %}" alt="" width="12" height="12"><span>Accueil</span>
+</button>{% endblock %}
+{% block barre %}{% endblock %}
+
+{% block contenu %}
+<h1 class="titre-etape">Merci pour votre réservation</h1>
+<div class="tickets" data-tickets></div>
+<section class="resume-commande" aria-labelledby="resume-titre">
+  <h2 id="resume-titre" class="resume-commande__titre">Résumé de ma commande</h2>
+  <dl class="resume-commande__infos" data-resume-infos></dl>
+  <ul class="recap-panier__lignes" data-resume-lignes></ul>
+  <p class="resume-commande__total"><span>Total payé</span><strong data-resume-total></strong></p>
+</section>
+<p class="message-fin">L'équipe de votre cinéma Pathé<br>vous souhaite une bonne séance !</p>
+<div class="actions-fin">
+  <button type="button" class="bouton bouton--sombre" data-imprimer>Imprimer mon ticket</button>
+</div>
+{% endblock %}
+
+{% block scripts %}<script type="module" src="{% static 'borne/js/recapitulatif.js' %}"></script>{% endblock %}

@@ -1,0 +1,62 @@
+{% load static %}<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="{% block description %}Borne de réservation Pathé : choisissez votre séance, vos places et vos snacks en toute autonomie.{% endblock %}">
+  <meta name="theme-color" content="#0b0c0e">
+  <title>{% block titre %}Accueil{% endblock %} | Pathé – Borne de réservation</title>
+  <link rel="icon" type="image/svg+xml" href="{% static 'borne/img/favicon.svg' %}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&family=Roboto+Condensed:wght@500;700&family=Roboto+Slab:wght@700&display=swap">
+  <link rel="stylesheet" href="{% static 'borne/css/style.css' %}">
+</head>
+<body class="page-{{ etape }}"
+      data-page="{{ etape }}"
+      data-static="{% static 'borne/' %}"
+      data-url-accueil="{% url 'borne:accueil' %}"
+      data-url-films="{% url 'borne:films' %}"
+      data-url-places="{% url 'borne:places' %}"
+      data-url-tarifs="{% url 'borne:tarifs' %}"
+      data-url-snacks="{% url 'borne:snacks' %}"
+      data-url-paiement="{% url 'borne:paiement' %}"
+      data-url-recapitulatif="{% url 'borne:recapitulatif' %}">
+
+  <a class="lien-evitement" href="#contenu">Aller au contenu principal</a>
+
+  {% block page %}{% endblock %}
+
+  <dialog class="dialogue" id="dialogue-confirmation" aria-labelledby="dialogue-confirmation-titre">
+    <form method="dialog" class="dialogue__contenu">
+      <h2 id="dialogue-confirmation-titre" class="dialogue__titre">Annuler toute la réservation ?</h2>
+      <p>Votre séance, vos places et vos snacks seront supprimés.</p>
+      <div class="dialogue__actions">
+        <button class="bouton bouton--sombre" value="non">Non, continuer</button>
+        <button class="bouton bouton--jaune" value="oui">Oui, tout annuler</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <div class="alerte-technique" id="alerte-technique" role="alert" hidden>
+    <strong>La borne n'a pas pu se charger correctement.</strong>
+    <span data-alerte-message></span>
+    <button type="button" class="bouton bouton--jaune bouton--petit" onclick="location.reload()">Recharger la page</button>
+  </div>
+  <script>
+    // Script classique (non module) : s'il y a une erreur JavaScript, on l'affiche à l'écran
+    // au lieu de laisser une page vide sans explication.
+    window.addEventListener('error', function (evt) {
+      var alerte = document.getElementById('alerte-technique');
+      if (!alerte || !evt.message) return;
+      alerte.querySelector('[data-alerte-message]').textContent = evt.message;
+      alerte.hidden = false;
+    });
+  </script>
+
+  <script type="module" src="{% static 'borne/js/commun.js' %}"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

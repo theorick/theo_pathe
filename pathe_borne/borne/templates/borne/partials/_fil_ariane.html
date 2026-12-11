@@ -1,0 +1,14 @@
+{% load static %}<nav class="fil-ariane" aria-label="Fil d'Ariane">
+  <ol>
+    {% for e in fil_ariane %}
+      <li>
+        {% if e.courant %}
+          <span aria-current="page">{{ e.libelle }}</span>
+        {% else %}
+          <a href="{{ e.url }}" data-transition>{{ e.libelle }}</a>
+          <img src="{% static 'borne/img/pictos/chevron.png' %}" alt="" class="fil-ariane__chevron" width="10" height="10">
+        {% endif %}
+      </li>
+    {% endfor %}
+  </ol>
+</nav>

@@ -1,0 +1,18 @@
+{% extends "borne/etape_base.html" %}
+{% load static %}
+{% block titre %}Snacks{% endblock %}
+{% block description %}Profitez encore plus de votre séance : formules, pop-corn, sucreries et boissons.{% endblock %}
+{% block classe_zone %}zone-etape--blanche{% endblock %}
+{% block bouton_retour %}{% url 'borne:tarifs' as u %}{% include "borne/partials/_bouton_retour.html" with url_retour=u %}{% endblock %}
+
+{% block contenu %}
+<h1 class="titre-etape">Profitez encore plus de votre séance</h1>
+<div class="boutique" data-boutique></div>
+
+<section class="recap-panier recap-panier--separe" aria-labelledby="recap-titre">
+  <h2 id="recap-titre" class="recap-panier__titre">Mon panier</h2>
+  <ul class="recap-panier__lignes" data-recap-panier data-recap-mode="complet" data-editable></ul>
+</section>
+{% endblock %}
+
+{% block scripts %}<script type="module" src="{% static 'borne/js/snacks.js' %}"></script>{% endblock %}
